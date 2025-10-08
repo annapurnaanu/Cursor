@@ -276,7 +276,7 @@ export default function Demo() {
                     <div style={{ background: m.role === 'user' ? brandColor : '#fff', color: m.role === 'user' ? '#fff' : '#111827', padding: '12px 16px', borderRadius: 12, boxShadow: m.role === 'assistant' ? '0 1px 2px rgba(0,0,0,0.06)' : 'none' }}>
                       {m.content}
                     </div>
-                    {hasConfidenceData && confidence !== null && (
+                    {hasConfidenceData && confidence !== null && confidence !== undefined && (
                       <div style={{ 
                         fontSize: 11, 
                         color: confidence >= 0.7 ? '#059669' : '#dc2626',
