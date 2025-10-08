@@ -26,10 +26,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return;
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.API_KEY;
 
   const model = process.env.MODEL || 'gpt-4o-mini';
-  const base = process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1';
+  const base = process.env.BASE_URL || 'https://api.openai.com/v1';
 
   const faqText = await fetchFaqText(faqUrl ?? null);
 
@@ -92,8 +92,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         if (has(/hours|contact|help|support/)) return { reply: 'Support hours: Mon–Fri, 9am–5pm (UTC). Contact us via chat, email support@example.com, or call 1-800-TECHSTORE.', handlingScore: 0.4 };
 
         // Shipping costs and methods
-        if (has(/shipping cost|delivery charge|how much shipping|free shipping/)) return 'Shipping: Standard from $5, Express from $15. Free shipping on orders over $50 (US). Rates vary by location and will show at checkout.';
-        if (has(/p.o. box|po box|apo|fpo/)) return 'We can ship to most P.O. Boxes and APO/FPO addresses via standard methods. Some oversized items may be excluded.';
+        if (has(/shipping cost|delivery charge|how much shipping|free shipping/)) return { reply: 'Shipping: Standard from $5, Express from $15. Free shipping on orders over $50 (US). Rates vary by location and will show at checkout.', handlingScore: 0.4 };
+        if (has(/p.o. box|po box|apo|fpo/)) return { reply: 'We can ship to most P.O. Boxes and APO/FPO addresses via standard methods. Some oversized items may be excluded.', handlingScore: 0.4 };
 
         // Order issues
         if (has(/missing|not.*received|never.*arrived/)) { return { reply: 'If your package hasn’t arrived, check the tracking details and contact the carrier. If it’s marked delivered but missing, reach out and we’ll help.', handlingScore: 0.8 }; }

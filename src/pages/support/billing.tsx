@@ -16,7 +16,7 @@ export default function BillingPage() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], siteName: 'TechStore Pro', faqUrl: '/sample-faq.md' })
+        body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], siteName: 'ShopAll', faqUrl: '/sample-faq.md' })
       });
       const data = await res.json();
       setResult(data.reply || 'No result.');

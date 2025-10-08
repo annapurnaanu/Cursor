@@ -50,14 +50,14 @@ Optional data-attrs:
 ## Environment
 Create `.env.local` with:
 ```
-OPENAI_API_KEY=PLACEHOLDER
+API_KEY=PLACEHOLDER
 MODEL=gpt-4o-mini
 ```
 
-You can use any OpenAI-compatible endpoint by setting `OPENAI_BASE_URL`.
+You can use any OpenAI-compatible endpoint by setting `BASE_URL`.
 
 ## Mock Mode (No API Key)
-If `OPENAI_API_KEY` is missing or set to `PLACEHOLDER`, the app runs in mock mode:
+If `API_KEY` is missing or set to `PLACEHOLDER`, the app runs in mock mode:
 - Returns friendly canned responses (refunds, shipping, returns)
 - Falls back to snippets from the provided FAQ
 - Great for demos/case studies without billing
